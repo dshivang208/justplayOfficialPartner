@@ -45,6 +45,7 @@ function VenueProfilePage() {
   } = useVenueProfile();
   const { courts } = useInventory();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const descRef = useRef<HTMLTextAreaElement>(null);
 
   const [nameDraft, setNameDraft] = useState(profile.pendingName ?? profile.name);
   const [addressDraft, setAddressDraft] = useState(profile.pendingAddress ?? profile.address);
@@ -68,6 +69,22 @@ function VenueProfilePage() {
     setDescriptionDraft(profile.description);
     setDescriptionSaved(true);
   }, [profile.description]);
+
+  const DESC_MAX = 1500;
+  const EMOJIS = ["⚽", "🏏", "🏸", "🎾", "🏀", "🏆", "🔥", "✅", "⭐", "🅿️", "🚿", "💡", "🥤", "📍", "🕒", "👍", "🎉", "❄️"];
+  const insertAtCursor = (text: string) => {
+    const el = descRef.current;
+    const start = el?.selectionStart ?? descriptionDraft.length;
+    const end = el?.selectionEnd ?? descriptionDraft.length;
+    const next = (descriptionDraft.slice(0, start) + text + descriptionDraft.slice(end)).slice(0, DESC_MAX);
+    setDescriptionDraft(next);
+    setDescriptionSaved(false);
+    requestAnimationFrame(() => {
+      el?.focus();
+      const pos = Math.min(start + text.length, next.length);
+      el?.setSelectionRange(pos, pos);
+    });
+  };
 
   // --- Listing details: tagline, area, map pin ---------------------------------
   const OTHER_AREA = "__other";
@@ -469,20 +486,38 @@ function VenueProfilePage() {
         <p className="mt-0.5 text-xs text-muted-foreground">
           Saves instantly &mdash; shown on your venue page.
         </p>
+        <div className="mt-3 flex flex-wrap gap-1">
+          {EMOJIS.map((em) => (
+            <button
+              key={em}
+              type="button"
+              onClick={() => insertAtCursor(em)}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-base hover:border-primary"
+              aria-label={`Insert ${em}`}
+            >
+              {em}
+            </button>
+          ))}
+        </div>
         <textarea
+          ref={descRef}
           value={descriptionDraft}
+          maxLength={DESC_MAX}
           onChange={(e) => {
             setDescriptionDraft(e.target.value);
             setDescriptionSaved(false);
           }}
-          rows={4}
+          rows={8}
           placeholder="Tell players what makes your venue worth booking"
-          className="mt-3 w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none focus:border-primary"
+          className="mt-2 w-full whitespace-pre-wrap rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none focus:border-primary"
         />
+        <p className="mt-1 text-right text-[11px] text-muted-foreground">
+          {descriptionDraft.length}/{DESC_MAX} &middot; Enter adds a new line, emojis are supported.
+        </p>
         <Button
           size="sm"
           variant="outline"
-          className="mt-2"
+          className="mt-1"
           disabled={descriptionSaved}
           onClick={() => {
             updateDescription(descriptionDraft);
