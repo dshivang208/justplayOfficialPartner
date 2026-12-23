@@ -1,3 +1,4 @@
+import { SporynMark } from "@/components/partner/SporynMark";
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
@@ -6,7 +7,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
           dark ? "bg-white text-primary" : "bg-primary text-primary-foreground"
         }`}
       >
-        J
+        <SporynMark className="h-5 w-5" />
       </div>
       <div className="leading-tight">
         <div
@@ -14,7 +15,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
             dark ? "text-white" : "text-foreground"
           }`}
         >
-          JustPlay Partner
+          Sporyn Partner
         </div>
         <div
           className={`text-[10.5px] font-semibold uppercase tracking-widest ${
