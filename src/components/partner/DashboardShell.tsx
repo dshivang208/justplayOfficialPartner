@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
+  Trophy,
   Bell,
   Building2,
   ChevronDown,
@@ -29,7 +30,7 @@ import { buildDashboardAlerts } from "@/lib/alerts";
 import { usePartnerNotifications } from "@/lib/partnerNotifications";
 import { NotificationPanel } from "./NotificationPanel";
 
-export type NavKey = "dashboard" | "slots" | "bookings" | "community" | "payouts" | "analytics" | "reviews" | "offers" | "notifications" | "support" | "settings";
+export type NavKey = "events" | "dashboard" | "slots" | "bookings" | "community" | "payouts" | "analytics" | "reviews" | "offers" | "notifications" | "support" | "settings";
 
 export const NAV_ITEMS: {
   key: NavKey;
@@ -70,6 +71,14 @@ export const NAV_ITEMS: {
     label: "Community",
     to: "/dashboard/community",
     icon: MessagesSquare,
+    live: true,
+    ownerOnly: true,
+  },
+  {
+    key: "events",
+    label: "Events",
+    to: "/dashboard/events",
+    icon: Trophy,
     live: true,
     ownerOnly: true,
   },
